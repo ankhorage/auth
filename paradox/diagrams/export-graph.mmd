@@ -4,6 +4,8 @@ graph LR
   module_src_features_auth_ports_authPort_ts["src/features/auth/ports/authPort.ts"]
   module_src_features_auth_ports_persistencePort_test_ts["src/features/auth/ports/persistencePort.test.ts"]
   module_src_features_auth_ports_persistencePort_ts["src/features/auth/ports/persistencePort.ts"]
+  module_src_features_auth_ports_protectedClientSessionPort_test_ts["src/features/auth/ports/protectedClientSessionPort.test.ts"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts["src/features/auth/ports/protectedClientSessionPort.ts"]
   module_src_features_auth_ports_serverCallerAuthenticationPort_test_ts["src/features/auth/ports/serverCallerAuthenticationPort.test.ts"]
   module_src_features_auth_ports_serverCallerAuthenticationPort_ts["src/features/auth/ports/serverCallerAuthenticationPort.ts"]
   module_src_index_test_ts["src/index.test.ts"]
@@ -25,6 +27,8 @@ graph LR
   module_src_features_auth_ports_persistencePort_ts --> export_ConsumeAuthorizationAttemptResult
   export_CreateAuthorizationAttemptResult["CreateAuthorizationAttemptResult"]
   module_src_features_auth_ports_persistencePort_ts --> export_CreateAuthorizationAttemptResult
+  export_CreateProtectedClientSessionLifecycle["CreateProtectedClientSessionLifecycle"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_CreateProtectedClientSessionLifecycle
   export_CreateSessionResult["CreateSessionResult"]
   module_src_features_auth_ports_persistencePort_ts --> export_CreateSessionResult
   export_DurableSession["DurableSession"]
@@ -33,6 +37,44 @@ graph LR
   export_DurableSession -.-> export_SessionSubject
   export_EncryptedPayload["EncryptedPayload"]
   module_src_features_auth_ports_persistencePort_ts --> export_EncryptedPayload
+  export_ProtectedClientSessionAccount["ProtectedClientSessionAccount"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionAccount
+  export_ProtectedClientSessionClearInput["ProtectedClientSessionClearInput"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionClearInput
+  export_ProtectedClientSessionClearInput -.-> export_ProtectedClientSessionClearReason
+  export_ProtectedClientSessionClearReason["ProtectedClientSessionClearReason"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionClearReason
+  export_ProtectedClientSessionClearResult["ProtectedClientSessionClearResult"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionClearResult
+  export_ProtectedClientSessionError["ProtectedClientSessionError"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionError
+  export_ProtectedClientSessionError -.-> export_ProtectedClientSessionErrorCode
+  export_ProtectedClientSessionErrorCode["ProtectedClientSessionErrorCode"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionErrorCode
+  export_ProtectedClientSessionInteraction["ProtectedClientSessionInteraction"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionInteraction
+  export_ProtectedClientSessionLifecycleDependencies["ProtectedClientSessionLifecycleDependencies"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionLifecycleDependencies
+  export_ProtectedClientSessionLifecyclePort["ProtectedClientSessionLifecyclePort"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionLifecyclePort
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionClearInput
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionClearResult
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionOptInInput
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionOptInResult
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionRestoreInput
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionRestoreResult
+  export_ProtectedClientSessionLifecyclePort -.-> export_ProtectedClientSessionSuspendResult
+  export_ProtectedClientSessionOptInInput["ProtectedClientSessionOptInInput"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionOptInInput
+  export_ProtectedClientSessionOptInResult["ProtectedClientSessionOptInResult"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionOptInResult
+  export_ProtectedClientSessionRestoreInput["ProtectedClientSessionRestoreInput"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionRestoreInput
+  export_ProtectedClientSessionRestoreInput -.-> export_ProtectedClientSessionInteraction
+  export_ProtectedClientSessionRestoreResult["ProtectedClientSessionRestoreResult"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionRestoreResult
+  export_ProtectedClientSessionSuspendResult["ProtectedClientSessionSuspendResult"]
+  module_src_features_auth_ports_protectedClientSessionPort_ts --> export_ProtectedClientSessionSuspendResult
   export_ReadSessionResult["ReadSessionResult"]
   module_src_features_auth_ports_persistencePort_ts --> export_ReadSessionResult
   export_RevokeSessionResult["RevokeSessionResult"]

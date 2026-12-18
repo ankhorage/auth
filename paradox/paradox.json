@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -125,6 +125,36 @@
       ]
     },
     {
+      "path": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CreateProtectedClientSessionLifecycle",
+        "ProtectedClientSessionAccount",
+        "ProtectedClientSessionClearInput",
+        "ProtectedClientSessionClearReason",
+        "ProtectedClientSessionClearResult",
+        "ProtectedClientSessionError",
+        "ProtectedClientSessionErrorCode",
+        "ProtectedClientSessionInteraction",
+        "ProtectedClientSessionLifecycleDependencies",
+        "ProtectedClientSessionLifecyclePort",
+        "ProtectedClientSessionOptInInput",
+        "ProtectedClientSessionOptInResult",
+        "ProtectedClientSessionRestoreInput",
+        "ProtectedClientSessionRestoreResult",
+        "ProtectedClientSessionSuspendResult"
+      ]
+    },
+    {
       "path": "src/features/auth/ports/serverCallerAuthenticationPort.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -163,9 +193,24 @@
         "CAPABILITIES",
         "ConsumeAuthorizationAttemptResult",
         "CreateAuthorizationAttemptResult",
+        "CreateProtectedClientSessionLifecycle",
         "CreateSessionResult",
         "DurableSession",
         "EncryptedPayload",
+        "ProtectedClientSessionAccount",
+        "ProtectedClientSessionClearInput",
+        "ProtectedClientSessionClearReason",
+        "ProtectedClientSessionClearResult",
+        "ProtectedClientSessionError",
+        "ProtectedClientSessionErrorCode",
+        "ProtectedClientSessionInteraction",
+        "ProtectedClientSessionLifecycleDependencies",
+        "ProtectedClientSessionLifecyclePort",
+        "ProtectedClientSessionOptInInput",
+        "ProtectedClientSessionOptInResult",
+        "ProtectedClientSessionRestoreInput",
+        "ProtectedClientSessionRestoreResult",
+        "ProtectedClientSessionSuspendResult",
         "ReadSessionResult",
         "RevokeSessionResult",
         "RotateSessionResult",
@@ -279,7 +324,7 @@
         {
           "name": "consume",
           "kind": "method",
-          "type": "(input: { readonly attemptId: string; readonly sessionId: string; readonly now: number; }) => Promise<ConsumeAuthorizationAttemptResult>",
+          "type": "(input: { readonly attemptId: string; readonly now: number; readonly sessionId: string; }) => Promise<ConsumeAuthorizationAttemptResult>",
           "required": true,
           "description": null
         },
@@ -447,6 +492,28 @@
       "structuredRows": []
     },
     {
+      "name": "CreateProtectedClientSessionLifecycle",
+      "title": null,
+      "description": "Compose a provider's lifecycle from its private paired AuthPort session context and host-supplied protected store. A provider-specific constructor owns that private context; callers must not inject an independently created AuthPort.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 103,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "CreateSessionResult",
       "title": null,
       "description": "Describe the result of storing a new opaque session identifier.",
@@ -557,6 +624,447 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionAccount",
+      "title": null,
+      "description": "Project the restored account without provider metadata, credentials, cookies, or tokens. Providers must construct this value from their private session context rather than return a provider response.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "avatarUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "displayName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "email",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "phone",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "username",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionClearInput",
+      "title": null,
+      "description": "State the reason credentials are cleared so the owner can handle account switches distinctly.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ProtectedClientSessionClearReason"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "reason",
+          "kind": "property",
+          "type": "ProtectedClientSessionClearReason",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionClearReason",
+      "title": null,
+      "description": "Name why protected persisted credentials are cleared. Clearing never revokes the server session; use the existing sign-out operation for that.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionClearResult",
+      "title": null,
+      "description": "Describe the clear outcome. Cleared also covers nothing having been persisted. A lifecycle attempts removal even when biometric support or protected access is no longer available.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 69,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionError",
+      "title": null,
+      "description": "Report a credential-free normalized lifecycle failure.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ProtectedClientSessionErrorCode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "ProtectedClientSessionErrorCode",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionErrorCode",
+      "title": null,
+      "description": "Classify a lifecycle failure without exposing a provider error, raw message, response, cause, credential, or cookie.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionInteraction",
+      "title": null,
+      "description": "Select whether a restore may present local authentication to the user. A background restore must never prompt and reports interaction_required instead.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionLifecycleDependencies",
+      "title": null,
+      "description": "Supply the expected account and the host's account, app, and namespace scoped protected store. The store must declare protection.authentication as required for opt-in and restore; otherwise those operations report protection_unsatisfied and never fall back to ordinary storage.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 97,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "expectedAccountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "store",
+          "kind": "property",
+          "type": "ProtectedStorePort",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionLifecyclePort",
+      "title": null,
+      "description": "Define the optional, provider-neutral protected client-session lifecycle.\n\nThis is a companion to AuthPort, not a replacement, a server session persistence port, or a\nbinding capability. A provider owner implements it over the host's protected store and the same\nprivate session context as its AuthPort. The contract never carries passwords, raw biometric\nmaterial, tokens, or cookies, and a local authentication success alone is never a backend login.\n\n- optIn persists a credential only for the already authenticated account that matches accountId.\n- restore reads the protected credential and validates or refreshes it through the actual provider for the expected account.\n- suspend drops local access and cached state without revoking the server session or the persisted credential.\n- clear removes the protected persisted credential on disable, logout, or account switch.\n\nMissing, invalidated, cancelled, or unavailable access is not a restored session. Provider\nfailure, expiry, or revocation fails closed. Persisted credentials are never moved to an ordinary store.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 89,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ProtectedClientSessionClearInput",
+        "ProtectedClientSessionClearResult",
+        "ProtectedClientSessionOptInInput",
+        "ProtectedClientSessionOptInResult",
+        "ProtectedClientSessionRestoreInput",
+        "ProtectedClientSessionRestoreResult",
+        "ProtectedClientSessionSuspendResult"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "clear",
+          "kind": "method",
+          "type": "(input: ProtectedClientSessionClearInput) => Promise<ProtectedClientSessionClearResult>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "optIn",
+          "kind": "method",
+          "type": "(input: ProtectedClientSessionOptInInput) => Promise<ProtectedClientSessionOptInResult>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "restore",
+          "kind": "method",
+          "type": "(input: ProtectedClientSessionRestoreInput) => Promise<ProtectedClientSessionRestoreResult>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "suspend",
+          "kind": "method",
+          "type": "() => Promise<ProtectedClientSessionSuspendResult>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionOptInInput",
+      "title": null,
+      "description": "Identify the authenticated account for which protected persistence is requested.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionOptInResult",
+      "title": null,
+      "description": "Describe the opt-in outcome. Only enabled means a credential is now persisted; every other status leaves nothing persisted and the current session untouched.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionRestoreInput",
+      "title": null,
+      "description": "Select how a restore may interact with the user.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ProtectedClientSessionInteraction"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "interaction",
+          "kind": "property",
+          "type": "ProtectedClientSessionInteraction",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionRestoreResult",
+      "title": null,
+      "description": "Describe the restore outcome. Only restored is an authenticated session, and it exposes the no-secret account projection but never metadata, a token, or a cookie. Every other status fails closed and leaves ordinary sign-in available.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProtectedClientSessionSuspendResult",
+      "title": null,
+      "description": "Describe the suspend outcome.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "line": 64,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -776,14 +1284,14 @@
         {
           "name": "revoke",
           "kind": "method",
-          "type": "(input: { readonly sessionId: string; readonly subject: SessionSubject; readonly now: number; }) => Promise<RevokeSessionResult>",
+          "type": "(input: { readonly now: number; readonly sessionId: string; readonly subject: SessionSubject; }) => Promise<RevokeSessionResult>",
           "required": true,
           "description": null
         },
         {
           "name": "rotate",
           "kind": "method",
-          "type": "(input: { readonly replacedSessionId: string; readonly replacement: DurableSession; readonly subject: SessionSubject; readonly now: number; }) => Promise<RotateSessionResult>",
+          "type": "(input: { readonly now: number; readonly replacedSessionId: string; readonly replacement: DurableSession; readonly subject: SessionSubject; }) => Promise<RotateSessionResult>",
           "required": true,
           "description": null
         }
@@ -945,6 +1453,17 @@
       }
     },
     {
+      "name": "createStore",
+      "description": "Create a protected-store fixture for public contract shape checks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+        "line": 17,
+        "column": 7
+      }
+    },
+    {
       "name": "createVerifier",
       "description": "Create a deterministic provider fixture that models only verified outcomes and stable failures.",
       "see": [],
@@ -987,6 +1506,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/auth/ports/protectedClientSessionPort.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/auth/ports/serverCallerAuthenticationPort.ts",
         "sourcePath": "src/index.ts"
       },
@@ -1009,6 +1533,11 @@
         "fromPath": "src/features/auth/ports/persistencePort.test.ts",
         "toPath": "src/persistence.ts",
         "sourcePath": "src/features/auth/ports/persistencePort.test.ts"
+      },
+      {
+        "fromPath": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.test.ts"
       },
       {
         "fromPath": "src/features/auth/ports/serverCallerAuthenticationPort.test.ts",
@@ -1144,6 +1673,24 @@
         "sourcePath": "src/features/auth/ports/persistencePort.test.ts"
       },
       {
+        "fromSymbol": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+        "toSymbol": "createStore",
+        "callExpression": "createStore",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/ports/protectedClientSessionPort.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.test.ts"
+      },
+      {
         "fromSymbol": "authenticateCaller",
         "toSymbol": "resolveCaller",
         "callExpression": "resolveCaller",
@@ -1234,6 +1781,61 @@
         "fromSymbol": "AuthPort",
         "toType": "VerifyOtpInput",
         "sourcePath": "src/features/auth/ports/authPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionClearInput",
+        "toType": "ProtectedClientSessionClearReason",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionError",
+        "toType": "ProtectedClientSessionErrorCode",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecycleDependencies",
+        "toType": "ProtectedStorePort",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionClearInput",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionClearResult",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionOptInInput",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionOptInResult",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionRestoreInput",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionRestoreResult",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionLifecyclePort",
+        "toType": "ProtectedClientSessionSuspendResult",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
+      },
+      {
+        "fromSymbol": "ProtectedClientSessionRestoreInput",
+        "toType": "ProtectedClientSessionInteraction",
+        "sourcePath": "src/features/auth/ports/protectedClientSessionPort.ts"
       },
       {
         "fromSymbol": "ServerCallerAuthenticationPort",

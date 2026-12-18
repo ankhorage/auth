@@ -29,7 +29,7 @@ Define host-supplied one-time authorization-attempt persistence for OAuth callba
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| consume | method | `(input: { readonly attemptId: string; readonly sessionId: string; readonly now: number; }) => Promise<ConsumeAuthorizationAttemptResult>` | yes |  |
+| consume | method | `(input: { readonly attemptId: string; readonly now: number; readonly sessionId: string; }) => Promise<ConsumeAuthorizationAttemptResult>` | yes |  |
 | create | method | `(attempt: AuthorizationAttempt) => Promise<CreateAuthorizationAttemptResult>` | yes |  |
 
 ## AuthPort
@@ -78,6 +78,14 @@ Source: `src/features/auth/ports/persistencePort.ts:80:1`
 
 Describe the result of creating a new one-time authorization attempt.
 
+## CreateProtectedClientSessionLifecycle
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:103:1`
+
+Compose a provider's lifecycle from its private paired AuthPort session context and host-supplied protected store. A provider-specific constructor owns that private context; callers must not inject an independently created AuthPort.
+
 ## CreateSessionResult
 
 Kind: `unknown`
@@ -117,6 +125,182 @@ Persist an opaque encrypted value without interpreting, decrypting, or exposing 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | ciphertext | property | `string` | yes |  |
+
+## ProtectedClientSessionAccount
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:25:1`
+
+Project the restored account without provider metadata, credentials, cookies, or tokens. Providers must construct this value from their private session context rather than return a provider response.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| avatarUrl | property | `string \| undefined` | no |  |
+| displayName | property | `string \| undefined` | no |  |
+| email | property | `string \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| phone | property | `string \| undefined` | no |  |
+| username | property | `string \| undefined` | no |  |
+
+## ProtectedClientSessionClearInput
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:20:1`
+
+State the reason credentials are cleared so the owner can handle account switches distinctly.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| reason | property | `ProtectedClientSessionClearReason` | yes |  |
+
+## ProtectedClientSessionClearReason
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:7:1`
+
+Name why protected persisted credentials are cleared. Clearing never revokes the server session; use the existing sign-out operation for that.
+
+## ProtectedClientSessionClearResult
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:69:1`
+
+Describe the clear outcome. Cleared also covers nothing having been persisted. A lifecycle attempts removal even when biometric support or protected access is no longer available.
+
+## ProtectedClientSessionError
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:38:1`
+
+Report a credential-free normalized lifecycle failure.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `ProtectedClientSessionErrorCode` | yes |  |
+
+## ProtectedClientSessionErrorCode
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:35:1`
+
+Classify a lifecycle failure without exposing a provider error, raw message, response, cause, credential, or cookie.
+
+## ProtectedClientSessionInteraction
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:4:1`
+
+Select whether a restore may present local authentication to the user. A background restore must never prompt and reports interaction_required instead.
+
+## ProtectedClientSessionLifecycleDependencies
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:97:1`
+
+Supply the expected account and the host's account, app, and namespace scoped protected store. The store must declare protection.authentication as required for opt-in and restore; otherwise those operations report protection_unsatisfied and never fall back to ordinary storage.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expectedAccountId | property | `string` | yes |  |
+| store | property | `ProtectedStorePort` | yes |  |
+
+## ProtectedClientSessionLifecyclePort
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:89:1`
+
+Define the optional, provider-neutral protected client-session lifecycle.
+
+This is a companion to AuthPort, not a replacement, a server session persistence port, or a
+binding capability. A provider owner implements it over the host's protected store and the same
+private session context as its AuthPort. The contract never carries passwords, raw biometric
+material, tokens, or cookies, and a local authentication success alone is never a backend login.
+
+- optIn persists a credential only for the already authenticated account that matches accountId.
+- restore reads the protected credential and validates or refreshes it through the actual provider for the expected account.
+- suspend drops local access and cached state without revoking the server session or the persisted credential.
+- clear removes the protected persisted credential on disable, logout, or account switch.
+
+Missing, invalidated, cancelled, or unavailable access is not a restored session. Provider
+failure, expiry, or revocation fails closed. Persisted credentials are never moved to an ordinary store.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| clear | method | `(input: ProtectedClientSessionClearInput) => Promise<ProtectedClientSessionClearResult>` | yes |  |
+| optIn | method | `(input: ProtectedClientSessionOptInInput) => Promise<ProtectedClientSessionOptInResult>` | yes |  |
+| restore | method | `(input: ProtectedClientSessionRestoreInput) => Promise<ProtectedClientSessionRestoreResult>` | yes |  |
+| suspend | method | `() => Promise<ProtectedClientSessionSuspendResult>` | yes |  |
+
+## ProtectedClientSessionOptInInput
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:10:1`
+
+Identify the authenticated account for which protected persistence is requested.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accountId | property | `string` | yes |  |
+
+## ProtectedClientSessionOptInResult
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:43:1`
+
+Describe the opt-in outcome. Only enabled means a credential is now persisted; every other status leaves nothing persisted and the current session untouched.
+
+## ProtectedClientSessionRestoreInput
+
+Kind: `type`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:15:1`
+
+Select how a restore may interact with the user.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| interaction | property | `ProtectedClientSessionInteraction` | yes |  |
+
+## ProtectedClientSessionRestoreResult
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:52:1`
+
+Describe the restore outcome. Only restored is an authenticated session, and it exposes the no-secret account projection but never metadata, a token, or a cookie. Every other status fails closed and leaves ordinary sign-in available.
+
+## ProtectedClientSessionSuspendResult
+
+Kind: `unknown`
+Module: `src/features/auth/ports/protectedClientSessionPort.ts`
+Source: `src/features/auth/ports/protectedClientSessionPort.ts:64:1`
+
+Describe the suspend outcome.
 
 ## ReadSessionResult
 
@@ -200,8 +384,8 @@ Define host-supplied durable session storage; rotation commits replacement creat
 | --- | --- | --- | --- | --- |
 | create | method | `(session: DurableSession) => Promise<CreateSessionResult>` | yes |  |
 | read | method | `(sessionId: string, now: number) => Promise<ReadSessionResult>` | yes |  |
-| revoke | method | `(input: { readonly sessionId: string; readonly subject: SessionSubject; readonly now: number; }) => Promise<RevokeSessionResult>` | yes |  |
-| rotate | method | `(input: { readonly replacedSessionId: string; readonly replacement: DurableSession; readonly subject: SessionSubject; readonly now: number; }) => Promise<RotateSessionResult>` | yes |  |
+| revoke | method | `(input: { readonly now: number; readonly sessionId: string; readonly subject: SessionSubject; }) => Promise<RevokeSessionResult>` | yes |  |
+| rotate | method | `(input: { readonly now: number; readonly replacedSessionId: string; readonly replacement: DurableSession; readonly subject: SessionSubject; }) => Promise<RotateSessionResult>` | yes |  |
 
 ## SessionSubject
 

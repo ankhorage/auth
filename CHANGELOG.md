@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- 0a0b5c6: Add the optional provider-neutral `ProtectedClientSessionLifecyclePort` contract for opt-in, restore, suspend, and clear of protected client sessions over the published `ProtectedStorePort` from `@ankhorage/store`.
+
 ## 0.3.0
 
 ### Minor Changes
