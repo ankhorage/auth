@@ -139,7 +139,7 @@ test('keeps sessions opaque, user and tenant isolated, revocable, and expired wh
   expect(
     await persistence.revoke({
       sessionId: session.sessionId,
-      subject: { userId: 'user-a', tenantId: 'tenant-b' },
+      subject: { tenantId: 'tenant-b', userId: 'user-a' },
       now: 2,
     }),
   ).toEqual<RevokeSessionResult>({ status: 'subject_mismatch' });
@@ -156,7 +156,7 @@ test('keeps sessions opaque, user and tenant isolated, revocable, and expired wh
 
 test('rotates a session atomically so its replacement is the only active identifier', async () => {
   const persistence = createPersistenceFixture();
-  const subject = { userId: 'user-a', tenantId: 'tenant-a' };
+  const subject = { tenantId: 'tenant-a', userId: 'user-a' };
   const original = createSession('session-a', subject);
   const replacement = createSession('session-b', subject);
 

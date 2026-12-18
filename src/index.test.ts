@@ -40,7 +40,7 @@ test('publishes no provider implementation from the JavaScript surface', () => {
 });
 
 test('publishes host-owned persistence ports without a provider implementation', () => {
-  const ports: readonly (SessionPersistencePort | AuthorizationAttemptPersistencePort)[] = [];
+  const ports: readonly (AuthorizationAttemptPersistencePort | SessionPersistencePort)[] = [];
 
   expect(ports).toEqual([]);
 });

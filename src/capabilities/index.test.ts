@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import { isCapability } from '@ankhorage/capability';
 import {
   AUTH_EMPTY_INPUT_SCHEMA,
@@ -16,7 +18,6 @@ import {
   VERIFY_OTP_INPUT_SCHEMA,
 } from '@ankhorage/contracts/auth';
 import type { Capability } from '@ankhorage/contracts/capability';
-import { expect, test } from 'bun:test';
 
 import { CAPABILITIES } from './index.js';
 
