@@ -5,6 +5,7 @@
     "": {
       "dependencies": {
         "@ankhorage/contracts": "26.0.0",
+        "@ankhorage/store": "^0.2.0",
       },
       "devDependencies": {
         "@ankhorage/capability": "0.2.1",
@@ -49,6 +50,8 @@
     "@ankhorage/rules-documentation": ["@ankhorage/rules-documentation@0.3.4", "", { "dependencies": { "@ankhorage/rules": "^0.2.0" } }, "sha512-UdjehHVOajgMQo1yQFUxQ7S1quWTvslnI/FveSGQomuTGXTj//k8Tm3QTiYijcO3qHiWAKByI311Q1IjZpLOMQ=="],
 
     "@ankhorage/rules-repository": ["@ankhorage/rules-repository@0.6.0", "", { "dependencies": { "@ankhorage/contracts": "^26.17.0", "@ankhorage/rules": "^0.6.0" } }, "sha512-D7Vi1ReSo0O+79/zpyzbkJ2y9BfZY0It8wPHR3LrPe8Wk3VRX0mXEzQW4kgAIx6PBhqQa86+2GG1dLMMHZugjA=="],
+
+    "@ankhorage/store": ["@ankhorage/store@0.2.0", "", {}, "sha512-p3zQLumqfHoJn8cvmZvbKz1yANkxfV4/LFdi64j5bcOkJt41DEpIlUN0JL6KHZWd7Ifuacgxtz8kvdlRmh3V6A=="],
 
     "@ankhorage/supabase-auth": ["@ankhorage/supabase-auth@1.2.44", "", { "dependencies": { "@ankhorage/contracts": "^25.2.0", "@noble/hashes": "2.4.0" } }, "sha512-Agps4eV8tJheskGIdmHlNbHveOaQHfuZlfWxkXOAwn3r97+KAECD37IT0PYvsTOh48WaaB3HAmp9VLiicYE8Lw=="],
 

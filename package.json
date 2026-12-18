@@ -1362,7 +1362,8 @@
     ]
   },
   "dependencies": {
-    "@ankhorage/contracts": "26.0.0"
+    "@ankhorage/contracts": "26.0.0",
+    "@ankhorage/store": "^0.2.0"
   },
   "scripts": {
     "build": "bun run package:sync && tsc -p tsconfig.build.json",

@@ -1,6 +1,23 @@
 export { CAPABILITIES } from './capabilities/index.js';
 export type { AuthPort } from './features/auth/ports/authPort.js';
 export type {
+  CreateProtectedClientSessionLifecycle,
+  ProtectedClientSessionAccount,
+  ProtectedClientSessionClearInput,
+  ProtectedClientSessionClearReason,
+  ProtectedClientSessionClearResult,
+  ProtectedClientSessionError,
+  ProtectedClientSessionErrorCode,
+  ProtectedClientSessionInteraction,
+  ProtectedClientSessionLifecycleDependencies,
+  ProtectedClientSessionLifecyclePort,
+  ProtectedClientSessionOptInInput,
+  ProtectedClientSessionOptInResult,
+  ProtectedClientSessionRestoreInput,
+  ProtectedClientSessionRestoreResult,
+  ProtectedClientSessionSuspendResult,
+} from './features/auth/ports/protectedClientSessionPort.js';
+export type {
   ServerCallerAuthenticationFailure,
   ServerCallerAuthenticationInput,
   ServerCallerAuthenticationPort,
