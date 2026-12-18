@@ -1,10 +1,10 @@
 import type { ProtectedStorePort } from '@ankhorage/store';
 
 /*** Select whether a restore may present local authentication to the user. A background restore must never prompt and reports interaction_required instead. */
-export type ProtectedClientSessionInteraction = 'foreground' | 'background';
+export type ProtectedClientSessionInteraction = 'background' | 'foreground';
 
 /*** Name why protected persisted credentials are cleared. Clearing never revokes the server session; use the existing sign-out operation for that. */
-export type ProtectedClientSessionClearReason = 'disabled' | 'sign_out' | 'account_switch';
+export type ProtectedClientSessionClearReason = 'account_switch' | 'disabled' | 'sign_out';
 
 /*** Identify the authenticated account for which protected persistence is requested. */
 export interface ProtectedClientSessionOptInInput {
@@ -24,15 +24,15 @@ export interface ProtectedClientSessionClearInput {
 /*** Project the restored account without provider metadata, credentials, cookies, or tokens. Providers must construct this value from their private session context rather than return a provider response. */
 export interface ProtectedClientSessionAccount {
   readonly id: string;
+  readonly avatarUrl?: string;
+  readonly displayName?: string;
   readonly email?: string;
   readonly phone?: string;
   readonly username?: string;
-  readonly displayName?: string;
-  readonly avatarUrl?: string;
 }
 
 /*** Classify a lifecycle failure without exposing a provider error, raw message, response, cause, credential, or cookie. */
-export type ProtectedClientSessionErrorCode = 'provider_rejected' | 'operation_failed';
+export type ProtectedClientSessionErrorCode = 'operation_failed' | 'provider_rejected';
 
 /*** Report a credential-free normalized lifecycle failure. */
 export interface ProtectedClientSessionError {
@@ -41,34 +41,34 @@ export interface ProtectedClientSessionError {
 
 /*** Describe the opt-in outcome. Only enabled means a credential is now persisted; every other status leaves nothing persisted and the current session untouched. */
 export type ProtectedClientSessionOptInResult =
+  | { readonly error: ProtectedClientSessionError; readonly status: 'failed' }
+  | { readonly status: 'account_mismatch' }
+  | { readonly status: 'cancelled' }
   | { readonly status: 'enabled' }
   | { readonly status: 'not_authenticated' }
-  | { readonly status: 'account_mismatch' }
-  | { readonly status: 'protection_unsatisfied' }
-  | { readonly status: 'cancelled' }
-  | { readonly status: 'failed'; readonly error: ProtectedClientSessionError };
+  | { readonly status: 'protection_unsatisfied' };
 
 /*** Describe the restore outcome. Only restored is an authenticated session, and it exposes the no-secret account projection but never metadata, a token, or a cookie. Every other status fails closed and leaves ordinary sign-in available. */
 export type ProtectedClientSessionRestoreResult =
-  | { readonly status: 'restored'; readonly user: ProtectedClientSessionAccount }
-  | { readonly status: 'not_enabled' }
+  | { readonly error: ProtectedClientSessionError; readonly status: 'failed' }
+  | { readonly error: ProtectedClientSessionError; readonly status: 'rejected' }
   | { readonly status: 'access_unavailable' }
-  | { readonly status: 'interaction_required' }
-  | { readonly status: 'cancelled' }
   | { readonly status: 'account_mismatch' }
+  | { readonly status: 'cancelled' }
+  | { readonly status: 'interaction_required' }
+  | { readonly status: 'not_enabled' }
   | { readonly status: 'protection_unsatisfied' }
-  | { readonly status: 'rejected'; readonly error: ProtectedClientSessionError }
-  | { readonly status: 'failed'; readonly error: ProtectedClientSessionError };
+  | { readonly status: 'restored'; readonly user: ProtectedClientSessionAccount };
 
 /*** Describe the suspend outcome. */
 export type ProtectedClientSessionSuspendResult =
-  | { readonly status: 'suspended' }
-  | { readonly status: 'failed'; readonly error: ProtectedClientSessionError };
+  | { readonly error: ProtectedClientSessionError; readonly status: 'failed' }
+  | { readonly status: 'suspended' };
 
 /*** Describe the clear outcome. Cleared also covers nothing having been persisted. A lifecycle attempts removal even when biometric support or protected access is no longer available. */
 export type ProtectedClientSessionClearResult =
-  | { readonly status: 'cleared' }
-  | { readonly status: 'failed'; readonly error: ProtectedClientSessionError };
+  | { readonly error: ProtectedClientSessionError; readonly status: 'failed' }
+  | { readonly status: 'cleared' };
 
 /***
  * Define the optional, provider-neutral protected client-session lifecycle.
@@ -87,10 +87,10 @@ export type ProtectedClientSessionClearResult =
  * failure, expiry, or revocation fails closed. Persisted credentials are never moved to an ordinary store.
  */
 export interface ProtectedClientSessionLifecyclePort {
+  clear(input: ProtectedClientSessionClearInput): Promise<ProtectedClientSessionClearResult>;
   optIn(input: ProtectedClientSessionOptInInput): Promise<ProtectedClientSessionOptInResult>;
   restore(input: ProtectedClientSessionRestoreInput): Promise<ProtectedClientSessionRestoreResult>;
   suspend(): Promise<ProtectedClientSessionSuspendResult>;
-  clear(input: ProtectedClientSessionClearInput): Promise<ProtectedClientSessionClearResult>;
 }
 
 /*** Supply the expected account and the host's account, app, and namespace scoped protected store. The store must declare protection.authentication as required for opt-in and restore; otherwise those operations report protection_unsatisfied and never fall back to ordinary storage. */

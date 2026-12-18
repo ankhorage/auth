@@ -1,11 +1,11 @@
 import { createKnipConfig } from '@ankhorage/devtools/knip';
 
 export default createKnipConfig({
-  ignoreFiles: [
-    '.prettierrc.js',
+  entry: [
+    'src/index.ts',
+    'src/persistence.ts',
     'eslint.config.mjs',
-    'eslint.local.config.mjs',
+    '.prettierrc.js',
     'paradox.config.mjs',
-    'prettier.local.config.js',
   ],
 });

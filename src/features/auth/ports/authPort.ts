@@ -15,13 +15,13 @@ import type {
 
 /*** Define the provider-neutral executable authentication boundary. */
 export interface AuthPort {
-  signIn(input: SignInInput): Promise<AuthResult<AuthSession>>;
-  signUp(input: SignUpInput): Promise<AuthResult<AuthSession | AuthUser>>;
-  signOut(input?: SignOutInput): Promise<AuthResult>;
+  completeAuthorization(input: CompleteOAuthAuthorizationInput): Promise<AuthOAuthCompletionResult>;
   getSession(): Promise<AuthResult<AuthSession | null>>;
   refreshSession(): Promise<AuthResult<AuthSession | null>>;
   requestPasswordReset(input: PasswordResetInput): Promise<AuthResult>;
-  verifyOtp(input: VerifyOtpInput): Promise<AuthResult<AuthSession>>;
+  signIn(input: SignInInput): Promise<AuthResult<AuthSession>>;
+  signOut(input?: SignOutInput): Promise<AuthResult>;
+  signUp(input: SignUpInput): Promise<AuthResult<AuthSession | AuthUser>>;
   startAuthorization(input: StartOAuthAuthorizationInput): Promise<AuthOAuthStartResult>;
-  completeAuthorization(input: CompleteOAuthAuthorizationInput): Promise<AuthOAuthCompletionResult>;
+  verifyOtp(input: VerifyOtpInput): Promise<AuthResult<AuthSession>>;
 }

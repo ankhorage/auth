@@ -1,5 +1,6 @@
-import type { LocalStoreResult, ProtectedStorePort } from '@ankhorage/store';
 import { expect, test } from 'bun:test';
+
+import type { LocalStoreResult, ProtectedStorePort } from '@ankhorage/store';
 
 import type {
   ProtectedClientSessionAccount,
@@ -34,8 +35,8 @@ test('binds protected restore composition to the expected account without an Aut
 
 test('exposes normalized restore failures and no-secret account projections', () => {
   const account: ProtectedClientSessionAccount = {
-    id: 'account-a',
     displayName: 'Account A',
+    id: 'account-a',
   };
   const rejection: ProtectedClientSessionError = { code: 'provider_rejected' };
   const restored: ProtectedClientSessionRestoreResult = { status: 'restored', user: account };

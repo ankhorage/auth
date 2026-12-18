@@ -2,31 +2,29 @@
   "name": "@ankhorage/auth",
   "version": "0.3.0",
   "description": "Provider-neutral authentication ports and capability catalog for Ankhorage applications.",
-  "homepage": "https://github.com/ankhorage/auth#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/auth/issues"
-  },
   "keywords": [
     "ankhorage",
     "authentication",
     "capabilities",
     "session"
   ],
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "sideEffects": false,
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/auth#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/auth.git"
   },
-  "license": "MIT",
-  "files": [
-    "dist",
-    "src",
-    "package.json",
-    "LICENSE"
-  ],
+  "bugs": {
+    "url": "https://github.com/ankhorage/auth/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -45,9 +43,12 @@
     },
     "./package.json": "./package.json"
   },
-  "publishConfig": {
-    "access": "public"
-  },
+  "files": [
+    "dist",
+    "src",
+    "package.json",
+    "LICENSE"
+  ],
   "ankh": {
     "category": "auth",
     "provider": null,
@@ -1361,22 +1362,18 @@
       }
     ]
   },
-  "dependencies": {
-    "@ankhorage/contracts": "26.0.0",
-    "@ankhorage/store": "^0.2.0"
-  },
   "scripts": {
     "build": "bun run package:sync && tsc -p tsconfig.build.json",
-    "check-types": "tsc --noEmit -p tsconfig.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "check-types": "tsc --noEmit -p tsconfig.json",
     "docs": "paradox",
     "doctor": "ankhorage-doctor validate .",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "package:sync": "bun scripts/materializePackageCapabilities.ts",
     "prepack": "bun run build",
     "test": "bun test",
@@ -1384,14 +1381,17 @@
     "typecheck": "bun run check-types",
     "version-packages": "ankhorage-changeset version"
   },
+  "dependencies": {
+    "@ankhorage/contracts": "26.0.0",
+    "@ankhorage/store": "^0.2.0"
+  },
   "devDependencies": {
     "@ankhorage/capability": "0.2.1",
-    "@ankhorage/devtools": "^2.10.9",
+    "@ankhorage/devtools": "^2.20.1",
     "@ankhorage/doctor": "0.14.13",
-    "@ankhorage/paradox": "^0.3.3",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.5",
+    "@ankhorage/paradox": "^0.3.7",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.2"
+  }
 }
