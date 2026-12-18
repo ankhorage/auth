@@ -46,9 +46,12 @@ test('packed fresh consumer imports and type-checks the public entrypoints', asy
     const packageManifest = JSON.parse(await readFile(packageManifestPath, 'utf8')) as {
       readonly dependencies: Readonly<Record<string, string>>;
     };
-    expect(packageManifest.dependencies).toEqual({
-      '@ankhorage/contracts': '26.0.0',
-    });
+    expect(Object.keys(packageManifest.dependencies).sort()).toEqual([
+      '@ankhorage/contracts',
+      '@ankhorage/store',
+    ]);
+    expect(packageManifest.dependencies['@ankhorage/contracts']).toBe('26.0.0');
+    expect(packageManifest.dependencies['@ankhorage/store']).toMatch(/^\^0\.2\.\d+$/);
     await writeFile(
       join(consumerDirectory, 'consumer.ts'),
       `import type {
